@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style data-k>:root{color-scheme:light}body{margin:0}</style>
+<title>NetoMoto Peças</title>
+<meta name="claude:search" content="Vitrine de exemplo de uma loja de peças para moto em Rosário, Maranhão. Dá para buscar peça, escolher a moto (CG, Fan, Titan, Biz, Pop, Bros), filtrar por categoria e pedir pelo WhatsApp. Visual limpo em vermelho e cinza, com desenhos das peças.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style data-k>
+/* Layout: cabeçalho com marca e busca, filtros em linha, grade de cards de peça com botão de WhatsApp. */
+:root {
+  --bg: #F2F4F6;
+  --surface: #FFFFFF;
+  --ink: #16212B;
+  --muted: #5A6978;
+  --line: #DDE3E9;
+  --accent: #C62F1B;
+  --accent-ink: #FFFFFF;
+  --wa: #12803F;
+  --wa-ink: #FFFFFF;
+  --thumb: #E9EDF1;
+  --tire: #1B242D;
+  --tire-rim: #B9C3CD;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1317;
+    --surface: #182027;
+    --ink: #E8EDF1;
+    --muted: #98A6B3;
+    --line: #27323B;
+    --accent: #F0573F;
+    --accent-ink: #1A0A07;
+    --wa: #2BBF6C;
+    --wa-ink: #06190F;
+    --thumb: #202A32;
+    --tire: #0A0D10;
+    --tire-rim: #6C7A87;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1317;
+  --surface: #182027;
+  --ink: #E8EDF1;
+  --muted: #98A6B3;
+  --line: #27323B;
+  --accent: #F0573F;
+  --accent-ink: #1A0A07;
+  --wa: #2BBF6C;
+  --wa-ink: #06190F;
+  --thumb: #202A32;
+  --tire: #0A0D10;
+  --tire-rim: #6C7A87;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  padding-block: 0 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+
+/* Cabeçalho */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 18px 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 34px; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; margin: 0; }
+.brand span { color: var(--accent); }
+.where { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.btn-wa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--wa); color: var(--wa-ink); border: 0; border-radius: 6px;
+  font: 600 14px/1 var(--font-body); padding: 12px 16px; text-decoration: none; cursor: pointer;
+}
+.btn-wa:hover { filter: brightness(1.08); }
+.btn-wa svg { width: 18px; height: 18px; flex: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.notice { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+
+/* Busca e filtros */
+.tools { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+@media (min-width: 640px) { .tools { grid-template-columns: 1fr 200px 180px; } }
+.field { min-width: 0; }
+.field label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; font: 400 15px var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 11px 12px;
+}
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+.chip {
+  flex: none; font: 600 13.5px var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.count { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.thumb { aspect-ratio: 4 / 3; max-width: 100%; background: var(--thumb); display: grid; place-items: center; }
+.thumb svg { width: 56%; height: auto; max-height: 82%; }
+.body { display: flex; flex-direction: column; gap: 6px; padding: 14px; flex: 1; min-width: 0; }
+.tag { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.name { font-size: 15.5px; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+.compat { font-size: 13px; color: var(--muted); margin: 0; }
+.price { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.body .btn-wa { margin-top: auto; width: 100%; }
+
+.empty { text-align: center; padding: 40px 16px; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface); }
+.empty p { margin: 0 0 14px; }
+
+.thumb { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, var(--surface) 0%, var(--thumb) 75%); }
+.thumb svg { position: relative; z-index: 1; width: 64%; filter: drop-shadow(0 10px 8px rgba(0,0,0,.28)); }
+.thumb::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 10px; border-radius: 50%; background: rgba(0,0,0,.18); filter: blur(6px); }
+.foto-tag { position: absolute; z-index: 2; top: 8px; left: 8px; font: 600 10px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sec { margin-bottom: 26px; }
+.sec-t { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+.sec-t span { font: 500 13px var(--font-body); letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-wa, .chip { transition: filter .15s, background-color .15s; }
+}
+
+.adm{background:var(--surface);border:2px solid var(--accent);border-radius:8px;padding:12px;margin:0 0 14px}
+.adm-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.adm-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.adm-row input,.adm-row select{width:100%;min-width:0;font:400 14px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px}
+.adm-row [data-f=nome],.adm-row [data-f=compat]{grid-column:1/-1}
+
+.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-top:6px}
+.wrap{padding-bottom:110px}
+#pedido{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 max(12px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
+.ped-in{max-width:1080px;margin:0 auto 10px;background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+.ped-li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.ped-li small{display:block;color:var(--muted)}
+.ped-bar{display:flex;gap:8px;margin-top:10px}.ped-bar .btn-wa{flex:1}
+#pedido input,.adm>input{width:100%;margin-top:8px;font:400 15px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.esg{font-weight:600;color:var(--muted);padding:12px 0;text-align:center}
+.adm-row[hidden]{display:none}
+.adm-cat{font:800 18px var(--font-display);letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:14px 0 0}
+.adm-ck{display:flex;align-items:center;gap:6px;font-size:14px}.adm-row .adm-ck input{width:auto}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="brand">Neto<span>Moto</span> Peças</h1>
+      <p class="where">Peças para moto · Rosário, Maranhão</p>
+    </div>
+    <a class="btn-wa" id="wa-top" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.900s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .600l-.4.600c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2 .9c.3.200.5.200.6.400.1.100.1.700-.2 1.300Z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </header>
+
+
+  <div id="admin"></div>
+
+  <div class="tools">
+    <div class="field">
+      <label for="q">Buscar peça</label>
+      <input id="q" type="search" placeholder="Ex.: pneu, relação, pastilha" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="modelo">Minha moto</label>
+      <select id="modelo"></select>
+    </div>
+    <div class="field">
+      <label for="ordem">Ordenar</label>
+      <select id="ordem">
+        <option value="nome">Nome (A-Z)</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p>Nenhuma peça encontrada com esse filtro.</p>
+    <a class="btn-wa" id="wa-empty" href="#" target="_blank" rel="noopener">Pedir essa peça no WhatsApp</a>
+  </div>
+  <div id="pedido" hidden></div>
+</div>
+
+<script type="application/json" id="dados">{"whatsapp": "5598988717121", "produtos": [{"id": "p1", "nome": "Pneu dianteiro", "cat": "Pneus", "modelos": ["CG", "Fan", "Titan"], "compat": "CG 125, Fan 125 e Titan", "preco": 145, "foto": "https://placehold.co/600x400.jpg?text=Pneu+Dianteiro"}, {"id": "p2", "nome": "Pastilha de freio", "cat": "Freios", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 35, "foto": "https://placehold.co/600x400.jpg?text=Pastilha+Freio"}, {"id": "p3", "nome": "Kit relação", "cat": "Transmissão", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 95, "foto": "https://placehold.co/600x400.jpg?text=Kit+Relacao"}, {"id": "p4", "nome": "Retrovisor", "cat": "Acessórios", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 28, "foto": "https://placehold.co/600x400.jpg?text=Retrovisor"}, {"id": "p5", "nome": "Vela de ignição", "cat": "Elétrica", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 22, "foto": "https://placehold.co/600x400.jpg?text=Vela"}, {"id": "p6", "nome": "Filtro de ar", "cat": "Motor", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 30, "foto": "https://placehold.co/600x400.jpg?text=Filtro+de+Ar"}, {"id": "p7", "nome": "Lâmpada", "cat": "Faróis", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 18, "foto": "https://placehold.co/600x400.jpg?text=Lampada"}, {"id": "p8", "nome": "Manopla", "cat": "Acessórios", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 25, "foto": "https://placehold.co/600x400.jpg?text=Manopla"}, {"id": "p9", "nome": "Manete de freio", "cat": "Freios", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 32, "foto": "https://placehold.co/600x400.jpg?text=Manete"}, {"id": "p10", "nome": "Óleo para motor", "cat": "Óleos", "modelos": ["CG", "Fan", "Titan"], "compat": "CG, Fan e Titan", "preco": 28, "foto": "https://placehold.co/600x400.jpg?text=Oleo"}]}</script>
+<script id="app">
+var DADOS = JSON.parse(document.getElementById("dados").textContent);
+var WHATSAPP = DADOS.whatsapp, PRODUTOS = DADOS.produtos;
+PRODUTOS.forEach(function (p, i) { if (!p.id) p.id = "p" + (i + 1); });
+
+var CATEGORIAS = ["Todas", "Pneus", "Transmissão", "Freios", "Óleo e filtros", "Elétrica", "Cabos e acessórios"];
+var MODELOS = ["Todas as motos", "CG", "Fan", "Titan", "Biz", "Pop", "Bros"];
+
+var estado = { q: "", cat: "Todas", modelo: "", ordem: "nome" };
+
+var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+function waLink(texto) {
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+}
+
+function chave(n) {
+  n = n.toLowerCase();
+  if (/câmara/.test(n)) return "camara";
+  if (/pneu/.test(n)) return "pneu";
+  if (/relação/.test(n)) return "relacao";
+  if (/pastilha/.test(n)) return "pastilha";
+  if (/lona/.test(n)) return "lona";
+  if (/óleo/.test(n)) return "oleo";
+  if (/filtro/.test(n)) return "filtro";
+  if (/vela/.test(n)) return "vela";
+  if (/bateria/.test(n)) return "bateria";
+  if (/lâmpada/.test(n)) return "lampada";
+  if (/cabo/.test(n)) return "cabo";
+  return "retro";
+}
+
+function icone(p) {
+  var k = chave(p.nome);
+  var tire = "fill:var(--tire)", rim = "fill:var(--tire-rim)", th = "fill:var(--thumb)", ink = "fill:var(--ink)", ac = "fill:var(--accent)";
+  var s = '<svg viewBox="0 0 120 120" aria-hidden="true">';
+  if (k === "pneu") {
+    s += '<circle cx="60" cy="60" r="50" style="' + tire + '"/>' +
+         '<circle cx="60" cy="60" r="45" fill="none" stroke="var(--tire-rim)" stroke-width="3" stroke-dasharray="4 6" opacity=".55"/>' +
+         '<circle cx="60" cy="60" r="30" style="' + rim + '"/><circle cx="60" cy="60" r="22" style="' + tire + '"/><circle cx="60" cy="60" r="7" style="' + rim + '"/>';
+  } else if (k === "camara") {
+    s += '<circle cx="60" cy="60" r="38" fill="none" stroke="var(--ink)" stroke-width="18"/><rect x="55" y="6" width="10" height="16" rx="2" style="' + ac + '"/>';
+  } else if (k === "relacao") {
+    s += '<circle cx="60" cy="60" r="40" fill="none" stroke="var(--ink)" stroke-width="10" stroke-dasharray="7.6 7.6"/><circle cx="60" cy="60" r="32" style="' + ink + '"/><circle cx="60" cy="60" r="12" style="' + th + '"/>';
+  } else if (k === "pastilha") {
+    s += '<rect x="18" y="34" width="84" height="52" rx="10" style="' + rim + '"/><rect x="26" y="44" width="68" height="32" rx="5" style="' + ink + '"/><circle cx="30" cy="40" r="3" style="' + th + '"/><circle cx="90" cy="40" r="3" style="' + th + '"/>';
+  } else if (k === "lona") {
+    s += '<path d="M20 86A42 42 0 0 1 100 86" fill="none" stroke="var(--ink)" stroke-width="18" stroke-linecap="round"/><path d="M34 84A28 28 0 0 1 86 84" fill="none" stroke="var(--tire-rim)" stroke-width="5" stroke-linecap="round"/>';
+  } else if (k === "oleo") {
+    s += '<rect x="50" y="20" width="20" height="20" rx="3" style="' + ink + '"/><rect x="36" y="38" width="48" height="66" rx="9" style="' + ac + '"/><rect x="43" y="60" width="34" height="28" rx="3" style="' + th + '"/>';
+  } else if (k === "filtro") {
+    s += '<rect x="26" y="30" width="68" height="62" rx="8" style="' + ink + '"/>';
+    for (var i = 0; i < 6; i++) s += '<rect x="' + (34 + i * 10) + '" y="38" width="5" height="46" rx="2" style="' + th + '"/>';
+  } else if (k === "vela") {
+    s += '<rect x="44" y="8" width="32" height="14" rx="3" style="' + ink + '"/><rect x="50" y="22" width="20" height="38" rx="3" style="' + th + '" stroke="var(--ink)" stroke-width="3"/><polygon points="40,60 80,60 80,72 40,72" style="' + rim + '"/><rect x="52" y="72" width="16" height="26" style="' + rim + '"/><rect x="58" y="98" width="4" height="12" style="' + ac + '"/>';
+  } else if (k === "bateria") {
+    s += '<rect x="34" y="30" width="10" height="10" style="' + ink + '"/><rect x="76" y="30" width="10" height="10" style="' + ink + '"/><rect x="20" y="40" width="80" height="52" rx="6" style="' + ink + '"/><polygon points="64,48 50,70 59,70 55,86 71,62 62,62" style="' + ac + '"/>';
+  } else if (k === "lampada") {
+    s += '<circle cx="60" cy="48" r="28" style="' + th + '" stroke="var(--ink)" stroke-width="4"/><path d="M50 70V50h20v20" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="46" y="76" width="28" height="22" rx="4" style="' + ink + '"/>';
+  } else if (k === "cabo") {
+    s += '<path d="M22 92C40 20 80 100 98 28" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="92" r="9" style="' + ac + '"/><circle cx="98" cy="28" r="9" style="' + ac + '"/>';
+  } else {
+    s += '<circle cx="60" cy="46" r="28" style="' + rim + '"/><circle cx="60" cy="46" r="20" style="' + th + '"/><rect x="56" y="72" width="8" height="34" rx="3" style="' + ink + '"/>';
+  }
+  return s + '</svg>';
+}
+
+function filtrar() {
+  var q = estado.q.trim().toLowerCase();
+  var lista = PRODUTOS.filter(function (p) {
+    if (estado.cat !== "Todas" && p.cat !== estado.cat) return false;
+    if (estado.modelo && p.modelos.indexOf("*") === -1 && p.modelos.indexOf(estado.modelo) === -1) return false;
+    if (q && (p.nome + " " + p.cat + " " + p.compat).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  lista.sort(function (a, b) {
+    if (estado.ordem === "menor") return a.preco - b.preco;
+    if (estado.ordem === "maior") return b.preco - a.preco;
+    return a.nome.localeCompare(b.nome, "pt-BR") || a.preco - b.preco;
+  });
+  return lista;
+}
+
+function cartao(p) {
+  var msg = "Olá! Tenho interesse em: " + p.nome + " (" + p.compat + "), " + brl.format(p.preco) + ". Ainda tem disponível?";
+  // Para usar foto real: coloque  foto: "endereço da imagem"  no produto. Sem foto, aparece o desenho.
+  var img = p.foto ? '<img src="' + p.foto + '" alt="' + p.nome + '" loading="lazy" onerror="this.remove()">' : "";
+  return '<article class="card">' +
+    '<div class="thumb">' + icone(p) + img + (p.foto ? '' : '<span class="foto-tag">Foto ilustrativa</span>') + '</div>' +
+    '<div class="body">' +
+      '<span class="tag">' + p.cat + '</span>' +
+      '<h3 class="name">' + p.nome + '</h3>' +
+      '<p class="compat">' + p.compat + '</p>' +
+      '<p class="price">' + brl.format(p.preco) + '</p>' +
+      (p.disp === false ? '<span class="esg">Esgotado</span>' : '<button type="button" class="btn-wa" data-add="' + p.id + '">Adicionar ao pedido</button>') +
+    '</div></article>';
+}
+
+function desenhar() {
+  var lista = filtrar();
+  var grid = document.getElementById("grid");
+  grid.innerHTML = CATEGORIAS.slice(1).map(function (c) {
+    var itens = lista.filter(function (p) { return p.cat === c; });
+    if (!itens.length) return "";
+    return '<section class="sec"><h2 class="sec-t">' + c + ' <span>' + itens.length + '</span></h2>' +
+      '<div class="grid">' + itens.map(cartao).join("") + '</div></section>';
+  }).join("");
+  document.getElementById("count").textContent = lista.length + (lista.length === 1 ? " peça" : " peças");
+  document.getElementById("empty").hidden = lista.length > 0;
+  grid.hidden = lista.length === 0;
+}
+
+function montarChips() {
+  var el = document.getElementById("chips");
+  el.innerHTML = CATEGORIAS.map(function (c) {
+    return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === estado.cat) + '">' + c + '</button>';
+  }).join("");
+  el.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    estado.cat = b.getAttribute("data-cat");
+    Array.prototype.forEach.call(el.children, function (c) {
+      c.setAttribute("aria-pressed", String(c === b));
+    });
+    desenhar();
+  });
+}
+
+function iniciar() {
+  document.getElementById("modelo").innerHTML = MODELOS.map(function (m, i) {
+    return '<option value="' + (i === 0 ? "" : m) + '">' + m + '</option>';
+  }).join("");
+  montarChips();
+
+  document.getElementById("q").addEventListener("input", function (e) { estado.q = e.target.value; desenhar(); });
+  document.getElementById("modelo").addEventListener("change", function (e) { estado.modelo = e.target.value; desenhar(); });
+  document.getElementById("ordem").addEventListener("change", function (e) { estado.ordem = e.target.value; desenhar(); });
+
+  document.getElementById("wa-top").href = waLink("Olá! Vi a vitrine da NetoMoto Peças e quero ajuda para encontrar uma peça.");
+  document.getElementById("wa-empty").href = waLink("Olá! Não achei na vitrine a peça que preciso. Podem me ajudar?");
+  desenhar();
+}
+
+
+var CARRINHO = {}, abertoPed = false, NOME = "";
+function itensPedido() { return PRODUTOS.filter(function (p) { return CARRINHO[p.id]; }).map(function (p) { return { p: p, q: CARRINHO[p.id] }; }); }
+function textoPedido() {
+  var t = 0, l = itensPedido().map(function (i) { t += i.q * i.p.preco; return i.q + "x " + i.p.nome + " (" + i.p.compat + ") - " + brl.format(i.q * i.p.preco); });
+  return "Olá! Quero fazer este pedido na NetoMoto Peças:\n\n" + l.join("\n") + "\n\nTotal: " + brl.format(t) + (NOME ? "\nNome: " + NOME : "") + "\n\nPode confirmar a disponibilidade e a entrega?";
+}
+function desenharPedido() {
+  var its = itensPedido(), n = 0, t = 0, el = document.getElementById("pedido");
+  its.forEach(function (i) { n += i.q; t += i.q * i.p.preco; });
+  if (!n) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  var h = '<div class="ped-in"><b>Meu pedido · ' + n + (n === 1 ? " item" : " itens") + " · " + brl.format(t) + "</b>";
+  if (abertoPed) {
+    h += its.map(function (i) { return '<div class="ped-li"><span>' + esc(i.p.nome) + "<small>" + esc(i.p.compat) + '</small></span><span><button type="button" class="chip" data-mn="' + i.p.id + '">−</button> ' + i.q + ' <button type="button" class="chip" data-mx="' + i.p.id + '">+</button></span></div>'; }).join("") +
+      '<input id="ped-nome" placeholder="Seu nome (opcional)" aria-label="Seu nome" value="' + esc(NOME) + '">';
+  }
+  h += '<div class="ped-bar"><button type="button" class="chip" data-ver="1">' + (abertoPed ? "Esconder itens" : "Ver itens") + '</button><a class="btn-wa" id="ped-wa" href="' + waLink(textoPedido()) + '" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div></div>';
+  el.innerHTML = h;
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("button");
+  if (!b) return;
+  var id = b.getAttribute("data-add") || b.getAttribute("data-mx") || b.getAttribute("data-mn");
+  if (b.hasAttribute("data-add") || b.hasAttribute("data-mx")) CARRINHO[id] = (CARRINHO[id] || 0) + 1;
+  else if (b.hasAttribute("data-mn")) { CARRINHO[id] = (CARRINHO[id] || 0) - 1; if (CARRINHO[id] <= 0) delete CARRINHO[id]; }
+  else if (b.hasAttribute("data-ver")) abertoPed = !abertoPed;
+  else return;
+  desenharPedido();
+});
+document.addEventListener("input", function (e) {
+  if (e.target.id !== "ped-nome") return;
+  NOME = e.target.value;
+  document.getElementById("ped-wa").href = waLink(textoPedido());
+});
+function reduzir(file) {
+  return new Promise(function (ok, err) {
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { b ? ok(b) : err(); }, "image/jpeg", 0.8);
+    };
+    im.onerror = err; im.src = URL.createObjectURL(file);
+  });
+}
+
+var ART = null, ASSETS = null, emEdicao = false;
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function msg(t) { var m = document.getElementById("adm-msg"); if (m) m.textContent = t; }
+
+function gerarHTML() {
+  var w = document.querySelector(".wrap").cloneNode(true);
+  ["grid", "chips", "modelo", "count", "admin", "pedido"].forEach(function (id) { w.querySelector("#" + id).innerHTML = ""; });
+  w.querySelector("#grid").removeAttribute("hidden");
+  w.querySelector("#empty").setAttribute("hidden", "");
+  w.querySelector("#pedido").setAttribute("hidden", "");
+  w.querySelector("#wa-top").setAttribute("href", "#");
+  w.querySelector("#wa-empty").setAttribute("href", "#");
+  var cab = Array.prototype.map.call(document.querySelectorAll('meta[charset], meta[name="viewport"], meta[name^="claude:"], title, link[href^="https://fonts.googleapis.com"], style[data-k]'), function (n) { return n.outerHTML; }).join("\n");
+  var json = JSON.stringify({ whatsapp: WHATSAPP, produtos: PRODUTOS }).replace(/</g, "\\u003c");
+  return "<!doctype html>\n<html lang=\"pt-BR\"><head>" + cab + "</head><body>" + w.outerHTML +
+    '<script type="application/json" id="dados">' + json + "<\/script>\n<script id=\"app\">" +
+    document.getElementById("app").textContent + "<\/script></body></html>";
+}
+
+function desenharAdmin() {
+  var el = document.getElementById("admin");
+  if (!emEdicao) {
+    el.innerHTML = '<div class="adm"><button type="button" class="chip" id="adm-on">Editar produtos e preços (só você vê isto)</button></div>';
+    return;
+  }
+  var ord = PRODUTOS.map(function (p, i) { return i; }).sort(function (a, b) { return CATEGORIAS.indexOf(PRODUTOS[a].cat) - CATEGORIAS.indexOf(PRODUTOS[b].cat) || a - b; });
+  var h = '<div class="adm"><div class="adm-bar"><button type="button" class="btn-wa" id="adm-pub">Publicar alterações</button>' +
+    '<button type="button" class="chip" id="adm-add">+ Novo produto</button><button type="button" class="chip" id="adm-off">Fechar</button></div>' +
+    '<p class="notice" id="adm-msg">Mude e toque em Publicar; o link continua o mesmo. Em "Motos" escreva os modelos separados por vírgula (CG, Fan) ou * para todas.</p>' +
+    '<input id="adm-q" type="search" placeholder="Buscar produto para editar" aria-label="Buscar produto para editar">', ult = "";
+  ord.forEach(function (i) {
+    var p = PRODUTOS[i];
+    if (p.cat !== ult) { ult = p.cat; h += '<h3 class="adm-cat">' + esc(p.cat) + "</h3>"; }
+    h += '<div class="adm-row" data-i="' + i + '">' +
+      '<input data-f="nome" placeholder="Nome da peça" aria-label="Nome da peça" value="' + esc(p.nome) + '">' +
+      '<select data-f="cat" aria-label="Categoria">' + CATEGORIAS.slice(1).map(function (c) { return "<option" + (c === p.cat ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>" +
+      '<input data-f="preco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Preço" aria-label="Preço em reais" value="' + p.preco + '">' +
+      '<input data-f="compat" placeholder="Serve em (texto que aparece)" aria-label="Serve em" value="' + esc(p.compat) + '">' +
+      '<input data-f="modelos" placeholder="Motos: CG, Fan ou *" aria-label="Motos" value="' + esc(p.modelos.join(", ")) + '">' +
+      '<label class="adm-ck"><input type="checkbox" data-f="disp"' + (p.disp === false ? "" : " checked") + "> Em estoque</label>" +
+      (ASSETS ? '<label class="chip">📷 ' + (p.foto ? "Trocar foto" : "Foto") + '<input type="file" accept="image/*" data-foto hidden></label>' : "<span></span>") +
+      '<button type="button" class="chip" data-del="' + i + '">Excluir</button></div>';
+  });
+  el.innerHTML = h + "</div>";
+}
+
+async function publicar() {
+  msg("Publicando...");
+  try { await ART.publish(gerarHTML()); }
+  catch (e) { msg("Não consegui publicar agora. Tente de novo em instantes."); }
+}
+
+async function iniciarAdmin() {
+  try {
+    if (typeof claude === "undefined") return;
+    var user = await claude.use("user");
+    if (!user || !((await user.isOwner()) || (await user.canEdit()))) return;
+    ART = await claude.use("artifact");
+    if (!ART) return;
+    ASSETS = await claude.use("assets");
+    var adm = document.getElementById("admin");
+    adm.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "adm-on") { emEdicao = true; desenharAdmin(); }
+      else if (b.id === "adm-off") { emEdicao = false; desenharAdmin(); }
+      else if (b.id === "adm-add") { PRODUTOS.unshift({ id: "p" + Date.now(), nome: "Novo produto", cat: "Pneus", modelos: ["*"], compat: "Várias motos", preco: 0 }); desenharAdmin(); desenhar(); }
+      else if (b.id === "adm-pub") { publicar(); }
+      else if (b.hasAttribute("data-del")) {
+        if (b.dataset.ask) { PRODUTOS.splice(+b.dataset.del, 1); desenharAdmin(); desenhar(); }
+        else { b.dataset.ask = "1"; b.textContent = "Tem certeza?"; }
+      }
+    });
+    adm.addEventListener("input", function (e) {
+      if (e.target.id === "adm-q") {
+        var q = e.target.value.trim().toLowerCase();
+        Array.prototype.forEach.call(adm.querySelectorAll(".adm-row"), function (x) { x.hidden = !!(q && PRODUTOS[+x.getAttribute("data-i")].nome.toLowerCase().indexOf(q) === -1); });
+        return;
+      }
+      var r = e.target.closest(".adm-row");
+      if (!r) return;
+      var p = PRODUTOS[+r.getAttribute("data-i")], f = e.target.getAttribute("data-f");
+      if (!f) return;
+      if (f === "disp") p.disp = e.target.checked;
+      else if (f === "preco") p.preco = parseFloat(String(e.target.value).replace(",", ".")) || 0;
+      else if (f === "modelos") p.modelos = e.target.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      else p[f] = e.target.value;
+      desenhar();
+    });
+    adm.addEventListener("change", async function (e) {
+      if (!e.target.hasAttribute("data-foto") || !e.target.files[0]) return;
+      var p = PRODUTOS[+e.target.closest(".adm-row").getAttribute("data-i")];
+      msg("Enviando foto...");
+      try { var r = await ASSETS.upload(await reduzir(e.target.files[0])); p.foto = r.url; desenharAdmin(); desenhar(); msg("Foto pronta. Toque em Publicar alterações."); }
+      catch (x) { msg("Não consegui enviar a foto."); }
+    });
+    desenharAdmin();
+  } catch (e) {}
+}
+
+iniciar();
+
+var PLANILHA = ""; // cole aqui o link da planilha publicada como CSV
+function num(v) { v = String(v || "").replace(/[^\d,.-]/g, ""); if (v.indexOf(",") > -1) v = v.replace(/\./g, "").replace(",", "."); return parseFloat(v) || 0; }
+function lerCsv(t) {
+  var r = [], l = [], c = "", q = false, i, ch;
+  for (i = 0; i < t.length; i++) {
+    ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { l.push(c); c = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; l.push(c); c = ""; r.push(l); l = []; }
+    else c += ch;
+  }
+  if (c || l.length) { l.push(c); r.push(l); }
+  return r;
+}
+function semAcento(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+function usarProdutos(lista) {
+  if (!lista.length) return;
+  var cats = [], mods = [];
+  lista.forEach(function (p) {
+    if (cats.indexOf(p.cat) < 0) cats.push(p.cat);
+    p.modelos.forEach(function (x) { if (x !== "*" && mods.indexOf(x) < 0) mods.push(x); });
+  });
+  PRODUTOS.length = 0; lista.forEach(function (p) { PRODUTOS.push(p); });
+  CATEGORIAS.length = 0; ["Todas"].concat(cats).forEach(function (c) { CATEGORIAS.push(c); });
+  MODELOS.length = 0; ["Todas as motos"].concat(mods).forEach(function (m) { MODELOS.push(m); });
+  estado.cat = "Todas"; estado.modelo = "";
+  document.getElementById("modelo").innerHTML = MODELOS.map(function (m, i) { return '<option value="' + (i === 0 ? "" : esc(m)) + '">' + esc(m) + "</option>"; }).join("");
+  montarChips(); desenhar();
+}
+function aplicarPlanilha(rows) {
+  var h = (rows[0] || []).map(semAcento);
+  function col() { for (var a = 0; a < arguments.length; a++) { var i = h.indexOf(arguments[a]); if (i > -1) return i; } return -1; }
+  var C = { nome: col("nome", "produto"), cat: col("categoria"), mot: col("motos"), comp: col("compatibilidade", "serve em"), pre: col("preco"), foto: col("foto"), ativo: col("ativo"), est: col("estoque") };
+  if (C.nome < 0) return;
+  function v(r, i) { return i < 0 ? "" : String(r[i] || "").trim(); }
+  usarProdutos(rows.slice(1).filter(function (r) { return v(r, C.nome) && !/^(n|nao|0)/.test(semAcento(v(r, C.ativo))); }).map(function (r, i) {
+    var m = v(r, C.mot).split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return { id: "p" + (i + 1), nome: v(r, C.nome), cat: v(r, C.cat) || "Outros", modelos: m.length ? m : ["*"], compat: v(r, C.comp), preco: num(v(r, C.pre)), disp: !/^(n|nao|0|esgotado)/.test(semAcento(v(r, C.est))), foto: v(r, C.foto) || undefined };
+  }));
+}
+usarProdutos(PRODUTOS.slice());
+if (PLANILHA) fetch(PLANILHA).then(function (r) { return r.text(); }).then(function (t) { aplicarPlanilha(lerCsv(t)); }).catch(function () {});
+
+</script>
+
+</body>
+</html>
